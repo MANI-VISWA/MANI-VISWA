@@ -47,7 +47,7 @@ code {
 
 /* Enhanced Form Styles */
 .input-focus-ring:focus {
-  ring-2 ring-emerald-500 ring-opacity-50;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.5);
 }
 
 /* Card Hover Effects */
