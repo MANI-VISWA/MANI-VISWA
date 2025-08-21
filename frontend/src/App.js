@@ -89,13 +89,18 @@ const BillCreator = () => {
     }
   };
 
-  // Auto-calculations
+  // Auto-calculations with precise decimal handling
   const calculations = useMemo(() => {
-    const subtotal = items.reduce((sum, item) => sum + (item.quantity * item.rate), 0);
-    const discountAmount = (subtotal * discountPercent) / 100;
-    const taxableAmount = subtotal - discountAmount;
-    const taxAmount = (taxableAmount * taxPercent) / 100;
-    const total = taxableAmount + taxAmount;
+    // Use precise decimal arithmetic to avoid floating point errors
+    const subtotal = items.reduce((sum, item) => {
+      const itemTotal = Math.round((item.quantity * item.rate) * 100) / 100;
+      return Math.round((sum + itemTotal) * 100) / 100;
+    }, 0);
+    
+    const discountAmount = Math.round((subtotal * discountPercent) / 100 * 100) / 100;
+    const taxableAmount = Math.round((subtotal - discountAmount) * 100) / 100;
+    const taxAmount = Math.round((taxableAmount * taxPercent) / 100 * 100) / 100;
+    const total = Math.round((taxableAmount + taxAmount) * 100) / 100;
 
     return {
       subtotal: subtotal.toFixed(2),
